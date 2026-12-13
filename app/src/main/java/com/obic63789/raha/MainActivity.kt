@@ -7,19 +7,13 @@ import android.os.Bundle
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.webkit.WebViewAssetLoader
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
-    private lateinit var assetLoader: WebViewAssetLoader
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        assetLoader = WebViewAssetLoader.Builder()
-            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
-            .build()
 
         webView = WebView(this).apply {
             settings.javaScriptEnabled = true
@@ -27,17 +21,12 @@ class MainActivity : Activity() {
             settings.allowFileAccess = false
             settings.allowContentAccess = false
             webViewClient = object : WebViewClient() {
-                override fun shouldInterceptRequest(
-                    view: WebView,
-                    request: WebResourceRequest
-                ) = assetLoader.shouldInterceptRequest(request.url)
-
                 override fun shouldOverrideUrlLoading(
                     view: WebView,
                     request: WebResourceRequest
                 ): Boolean {
                     val uri = request.url
-                    if (uri.scheme == "https" && uri.host == ASSET_HOST) {
+                    if (uri.scheme == "https" && uri.host == SITE_HOST) {
                         return false
                     }
 
@@ -53,7 +42,10 @@ class MainActivity : Activity() {
 
         setContentView(webView)
         if (savedInstanceState == null) {
-            webView.loadUrl(ASSET_URL)
+            val websiteHtml = assets.open("index.html").bufferedReader(Charsets.UTF_8).use {
+                it.readText()
+            }
+            webView.loadDataWithBaseURL(SITE_URL, websiteHtml, "text/html", "UTF-8", null)
         } else {
             webView.restoreState(savedInstanceState)
         }
@@ -79,7 +71,7 @@ class MainActivity : Activity() {
     }
 
     private companion object {
-        const val ASSET_URL = "https://appassets.androidplatform.net/assets/index.html"
-        const val ASSET_HOST = "appassets.androidplatform.net"
+        const val SITE_URL = "https://obic63789-cell.github.io/Raha/"
+        const val SITE_HOST = "obic63789-cell.github.io"
     }
 }

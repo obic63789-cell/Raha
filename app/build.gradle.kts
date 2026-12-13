@@ -15,10 +15,6 @@ android {
     }
 }
 
-dependencies {
-    implementation("androidx.webkit:webkit:1.12.1")
-}
-
 val websiteAssetsDir = layout.buildDirectory.dir("generated/website-assets")
 
 android.sourceSets.getByName("main").assets.srcDir(websiteAssetsDir)
