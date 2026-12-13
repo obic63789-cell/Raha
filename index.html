@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>رَاحة | Envelope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-espresso: #120E0B;
+      --bg-walnut: #1B1510;
+      --bg-card: #221A14;
+      --border-wood: #3A2C21;
+      --accent-brass: #C69C63;
+      --accent-brass-dim: rgba(198, 156, 99, 0.16);
+      --wax-crimson: #7A1E1E;
+      --text-ivory: #F4EDE2;
+      --text-muted: #A89886;
+      --paper-bg: #F6EFE4;
+      --paper-ink: #231B14;
+      --radius: 5px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-espresso);
+      color: var(--text-ivory);
+      font-family: 'Tajawal', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background-color: var(--bg-walnut);
+      border-bottom: 1px solid var(--border-wood);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      color: var(--accent-brass);
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-pill {
+      background: var(--bg-espresso);
+      border: 1px solid var(--border-wood);
+      border-radius: var(--radius);
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      color: var(--text-ivory);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #58B368;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #58B368;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .notif-btn {
+      background: var(--bg-espresso);
+      border: 1px solid var(--border-wood);
+      color: var(--accent-brass);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      cursor: pointer;
+      position: relative;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      background: var(--wax-crimson);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 3px;
+      display: none;
+    }
+
+    /* الحاوية الرئيسية */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* مقدمة البهو */
+    .lobby-intro {
+      background: var(--bg-walnut);
+      border: 1px solid var(--border-wood);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .lobby-intro p {
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      color: var(--text-ivory);
+    }
+
+    .lobby-intro small {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* تصميم البيت والأبواب الثلاثة الواقعية */
+    .house-frame {
+      background: linear-gradient(180deg, #19130E 0%, #140F0B 100%);
+      border: 2px solid var(--border-wood);
+      border-radius: var(--radius);
+      padding: 18px 14px 0;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.55);
+      position: relative;
+    }
+
+    .house-beam {
+      border-bottom: 2px solid var(--border-wood);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--accent-brass);
+    }
+
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+
+    .door-unit {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .door-unit:active {
+      transform: scale(0.98);
+    }
+
+    .door-casing {
+      width: 100%;
+      background: #2B2017;
+      border: 2px solid #4A3829;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      padding: 6px 6px 0;
+      position: relative;
+    }
+
+    .door-leaf {
+      width: 100%;
+      height: 185px;
+      background: linear-gradient(135deg, #261C14 0%, #1B130D 100%);
+      border: 1px solid #3D2E22;
+      border-bottom: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 7px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .door-unit:hover .door-leaf {
+      border-color: var(--accent-brass);
+      background: linear-gradient(135deg, #2E2218 0%, #201710 100%);
+    }
+
+    .door-panel-top, .door-panel-bottom {
+      border: 1px solid rgba(198, 156, 99, 0.22);
+      border-radius: 2px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .door-panel-top {
+      height: 54%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: radial-gradient(circle at center, rgba(198,156,99,0.09), transparent 75%);
+    }
+
+    .door-panel-bottom {
+      height: 36%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .door-icon {
+      font-size: 1.35rem;
+    }
+
+    .door-title {
+      font-family: 'Amiri', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-ivory);
+      line-height: 1.2;
+    }
+
+    .door-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .door-knob {
+      position: absolute;
+      left: 7px;
+      top: 52%;
+      width: 7px;
+      height: 14px;
+      background: var(--accent-brass);
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .house-threshold {
+      height: 12px;
+      background: #2F2319;
+      border-top: 2px solid #4A3829;
+      margin: 0 -14px;
+    }
+
+    /* شريط النبض الحي أسفل البيت */
+    .tide-bar {
+      background: var(--bg-walnut);
+      border: 1px solid var(--border-wood);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .tide-bar strong {
+      color: var(--accent-brass);
+      font-weight: 500;
+    }
+
+    /* أزرار التنقل والبطاقات */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-wood);
+      padding-bottom: 10px;
+    }
+
+    .back-btn {
+      background: var(--bg-walnut);
+      border: 1px solid var(--border-wood);
+      color: var(--text-ivory);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .room-heading {
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      color: var(--accent-brass);
+    }
+
+    .card {
+      background: var(--bg-walnut);
+      border: 1px solid var(--border-wood);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    textarea, select {
+      width: 100%;
+      background: var(--bg-espresso);
+      border: 1px solid var(--border-wood);
+      border-radius: var(--radius);
+      color: var(--text-ivory);
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      padding: 14px;
+      outline: none;
+      resize: none;
+    }
+
+    textarea:focus, select:focus {
+      border-color: var(--accent-brass);
+    }
+
+    select {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+    }
+
+    .char-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--accent-brass);
+      color: #140F0B;
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* مشاهد الأنيميشن الفيزيائية */
+    .stage-box {
+      height: 190px;
+      background: #0F0C09;
+      border: 1px solid var(--border-wood);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* مشهد البحر والزجاجة */
+    .sea-waves {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 62px;
+      background: linear-gradient(180deg, rgba(35, 58, 72, 0.55) 0%, #101D26 100%);
+      border-top: 1px solid rgba(130, 175, 200, 0.25);
+      animation: waveMove 6s linear infinite;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(25%); }
+    }
+
+    .glass-bottle {
+      width: 34px;
+      height: 76px;
+      background: rgba(210, 235, 245, 0.14);
+      border: 1.5px solid rgba(220, 240, 250, 0.45);
+      border-radius: 8px 8px 4px 4px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.12);
+      animation: bobbing 2.8s ease-in-out infinite;
+      transition: transform 1.2s ease, opacity 1.2s ease;
+    }
+
+    .glass-bottle::before {
+      content: '';
+      position: absolute;
+      top: -14px;
+      width: 14px;
+      height: 14px;
+      background: rgba(210, 235, 245, 0.18);
+      border: 1.5px solid rgba(220, 240, 250, 0.45);
+      border-bottom: none;
+    }
+
+    .glass-bottle::after {
+      content: '';
+      position: absolute;
+      top: -18px;
+      width: 12px;
+      height: 6px;
+      background: #8B5A2B;
+      border-radius: 2px;
+    }
+
+    .scroll-inside {
+      width: 14px;
+      height: 44px;
+      background: var(--paper-bg);
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .scroll-inside::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--wax-crimson);
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(8px) rotate(-4deg); }
+      50% { transform: translateY(18px) rotate(5deg); }
+    }
+
+    .bottle-sail {
+      transform: translate(-180px, 12px) rotate(-18deg) scale(0.7) !important;
+      opacity: 0;
+    }
+
+    /* مشهد الظرف ثلاثي الأبعاد */
+    .envelope-3d {
+      width: 170px;
+      height: 110px;
+      background: #E8DEC8;
+      border: 1px solid #B8A689;
+      position: relative;
+      perspective: 600px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+      transition: transform 0.9s ease, opacity 0.9s ease;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 85px solid transparent;
+      border-right: 85px solid transparent;
+      border-top: 58px solid #D4C5A9;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 3;
+    }
+
+    .env-sealed .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      width: 28px;
+      height: 28px;
+      background: radial-gradient(circle at 30% 30%, #A82828, #5C1212);
+      border-radius: 50%;
+      position: absolute;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      z-index: 4;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+      transition: transform 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28) 0.45s;
+    }
+
+    .env-sealed .wax-seal {
+      transform: translateX(-50%) scale(1);
+    }
+
+    .env-fly {
+      transform: translateY(-140px) scale(0.75);
+      opacity: 0;
+    }
+
+    /* ورقة القراءة (مرة واحدة) */
+    .letter-paper {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      border: 1px solid #D5C7B2;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      position: relative;
+    }
+
+    .letter-meta {
+      font-size: 0.78rem;
+      color: #7A6855;
+      border-bottom: 1px solid #DFD3C3;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .letter-body {
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .echo-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed #CBBBA4;
+    }
+
+    .echo-box label {
+      display: block;
+      font-size: 0.85rem;
+      color: #5E4E3E;
+      margin-bottom: 8px;
+    }
+
+    .echo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      background: #EAE0D0;
+      border: 1px solid #C8B79E;
+      color: var(--paper-ink);
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: var(--wax-crimson);
+      color: #fff;
+      border-color: var(--wax-crimson);
+    }
+
+    /* التنبيهات العائمة */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-walnut);
+      border: 1px solid var(--accent-brass);
+      color: var(--text-ivory);
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: transform 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      text-align: center;
+      width: max-content;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .notif-item {
+      background: var(--bg-espresso);
+      border: 1px solid var(--border-wood);
+      border-right: 3px solid var(--accent-brass);
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>رَاحة</h1>
+      <span>ENVELOPE</span>
+    </div>
+    <div class="header-actions">
+      <div class="live-pill" title="الرسائل العائمة الآن">
+        <span class="pulse-dot"></span>
+        <span>عائمة: <strong id="floatingCount">...</strong></span>
+      </div>
+      <button class="notif-btn" onclick="openView('notifications')" aria-label="الإشعارات">
+        <span>🔔</span>
+        <span class="notif-badge" id="notifBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. البهو الرئيسي -->
+    <section id="view-lobby" class="view active">
+      <div class="lobby-intro">
+        <p>«كلماتٌ بلا أسماء.. تصل لمن يحتاجها وتختفي بسلام»</p>
+        <small>اختر باباً من أبواب البيت للبدء</small>
+      </div>
+
+      <div class="house-frame">
+        <div class="house-beam">
+          <span>بهو رَاحة</span>
+          <span>بلا حسابات • قراءة لمرة واحدة</span>
+        </div>
+
+        <div class="doors-grid">
+          <!-- الباب الأول: زجاجة في البحر -->
+          <div class="door-unit" onclick="openView('bottle')">
+            <div class="door-casing">
+              <div class="door-leaf">
+                <span class="door-knob"></span>
+                <div class="door-panel-top">
+                  <span class="door-icon">🍾</span>
+                  <div class="door-title">باب البحر</div>
+                </div>
+                <div class="door-panel-bottom">
+                  <div class="door-sub">ألقِ زجاجة لمجهول الآن</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الباب الثاني: ظرف مختوم / كبسولة -->
+          <div class="door-unit" onclick="openView('envelope')">
+            <div class="door-casing">
+              <div class="door-leaf">
+                <span class="door-knob"></span>
+                <div class="door-panel-top">
+                  <span class="door-icon">✉️</span>
+                  <div class="door-title">باب الظرف</div>
+                </div>
+                <div class="door-panel-bottom">
+                  <div class="door-sub">اختم رسالة أو كبسولة زمن</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الباب الثالث: الشاطئ والالتقاط -->
+          <div class="door-unit" onclick="openShore()">
+            <div class="door-casing">
+              <div class="door-leaf">
+                <span class="door-knob"></span>
+                <div class="door-panel-top">
+                  <span class="door-icon">🌊</span>
+                  <div class="door-title">باب الشاطئ</div>
+                </div>
+                <div class="door-panel-bottom">
+                  <div class="door-sub">التقط رسالة وصلت إليك</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="house-threshold"></div>
+      </div>
+
+      <div class="tide-bar">
+        <span>نبض الشاطئ:</span>
+        <strong id="tideStatus">الموج هادئ ومستعد لاستقبال البوح</strong>
+      </div>
+    </section>
+
+    <!-- 2. غرفة زجاجة البحر -->
+    <section id="view-bottle" class="view">
+      <div class="top-nav">
+        <button class="back-btn" onclick="openView('lobby')">→ العودة للبهو</button>
+        <h2 class="room-heading">إلقاء زجاجة في البحر</h2>
+      </div>
+
+      <div class="stage-box">
+        <div class="glass-bottle" id="bottleVisual">
+          <div class="scroll-inside"></div>
+        </div>
+        <div class="sea-waves"></div>
+      </div>
+
+      <div class="card">
+        <textarea id="bottleText" rows="5" maxlength="500" placeholder="اكتب ما في قلبك بصدق... سيقرأه إنسان واحد فقط ثم يتلاشى للأبد." oninput="updateChar('bottleText','bottleCount')"></textarea>
+        <div class="char-row">
+          <span>بلا اسم ولا تتبع</span>
+          <span><span id="bottleCount">0</span> / 500</span>
+        </div>
+        <button class="btn-primary" id="sendBottleBtn" onclick="sendMessage('bottle')">إغلاق الزجاجة وإلقاؤها في البحر</button>
+      </div>
+    </section>
+
+    <!-- 3. غرفة الظرف المختوم وكبسولة الزمن -->
+    <section id="view-envelope" class="view">
+      <div class="top-nav">
+        <button class="back-btn" onclick="openView('lobby')">→ العودة للبهو</button>
+        <h2 class="room-heading">الظرف المختوم بالشمع</h2>
+      </div>
+
+      <div class="stage-box">
+        <div class="envelope-3d" id="envVisual">
+          <div class="env-flap"></div>
+          <div class="wax-seal"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label style="font-size:0.88rem; color:var(--text-muted);">متى يُسمح بفتح هذا الظرف؟</label>
+        <select id="unlockDelay">
+          <option value="0">فوراً عند وصوله</option>
+          <option value="6">بعد 6 ساعات من الآن</option>
+          <option value="24">غداً (بعد 24 ساعة)</option>
+          <option value="72">بعد 3 أيام (كبسولة زمنية)</option>
+        </select>
+
+        <textarea id="envText" rows="5" maxlength="500" placeholder="اكتب رسالتك الهادئة... ستُختم بالشمع وتُسلَّم في موعدها." oninput="updateChar('envText','envCount')"></textarea>
+        <div class="char-row">
+          <span>مؤمّنة ومجهولة الهوية</span>
+          <span><span id="envCount">0</span> / 500</span>
+        </div>
+        <button class="btn-primary" id="sendEnvBtn" onclick="sendMessage('envelope')">طيّ الورقة وختمها بالشمع</button>
+      </div>
+    </section>
+
+    <!-- 4. غرفة الشاطئ (قراءة لمرة واحدة) -->
+    <section id="view-shore" class="view">
+      <div class="top-nav">
+        <button class="back-btn" onclick="openView('lobby')">→ العودة للبهو</button>
+        <h2 class="room-heading">رسالة على الشاطئ</h2>
+      </div>
+
+      <div id="shoreLoading" class="card" style="text-align:center; padding:30px;">
+        <p style="font-family:'Amiri',serif; font-size:1.2rem;">نبحث في الأمواج عن رسالة تنتظرك...</p>
+      </div>
+
+      <div id="shoreEmpty" class="card" style="display:none; text-align:center; padding:26px;">
+        <p style="font-family:'Amiri',serif; font-size:1.25rem; color:var(--accent-brass);">الشاطئ هادئ في هذه اللحظة</p>
+        <p style="font-size:0.9rem; color:var(--text-muted);">لا توجد رسائل جديدة لم تُقرأ بعد. يمكنك أن تكون أول من يلقي زجاجة في البحر الآن.</p>
+        <button class="btn-primary" style="margin-top:8px;" onclick="openView('bottle')">اكتب رسالة للبحر</button>
+      </div>
+
+      <div id="shoreLetter" style="display:none;">
+        <div class="letter-paper">
+          <div class="letter-meta">
+            <span id="letterTypeLabel">زجاجة من البحر</span>
+            <span>قراءة لمرة واحدة</span>
+          </div>
+          <div class="letter-body" id="letterContent"></div>
+
+          <div class="echo-box">
+            <label>اترك لصاحبها «صدى بكلمة واحدة» قبل أن تتلاشى الرسالة:</label>
+            <div class="echo-chips" id="echoChips">
+              <span class="chip" onclick="sendEcho('وصلتني 🤍', this)">وصلتني 🤍</span>
+              <span class="chip" onclick="sendEcho('لست وحدك 🌿', this)">لست وحدك 🌿</span>
+              <span class="chip" onclick="sendEcho('دعوتُ لك 🤲', this)">دعوتُ لك 🤲</span>
+              <span class="chip" onclick="sendEcho('شكراً لصدقك ✨', this)">شكراً لصدقك ✨</span>
+              <span class="chip" onclick="sendEcho('ابتسم 🕊️', this)">ابتسم 🕊️</span>
+            </div>
+          </div>
+        </div>
+        <button class="back-btn" style="width:100%; margin-top:12px; padding:11px;" onclick="openView('lobby')">إغلاق الورقة والعودة للبهو</button>
+      </div>
+    </section>
+
+    <!-- 5. غرفة الإشعارات والأصداء -->
+    <section id="view-notifications" class="view">
+      <div class="top-nav">
+        <button class="back-btn" onclick="openView('lobby')">→ العودة للبهو</button>
+        <h2 class="room-heading">أصداء رسائلك</h2>
+      </div>
+      <div class="card" id="notifList">
+        <p style="color:var(--text-muted); font-size:0.9rem; text-align:center;">هنا ستصلك الأصداء عندما يقرأ أحدهم رسائلك ويترك لك كلمة طيبة.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // إعدادات الربط مع Supabase الخاصة بك
+    const SUPABASE_URL = 'https://lozswksoticahsqobaza.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_ULurp_PM7pc--l1i-GkX9g_sCki8y0a';
+
+    // معرّف محلي صامت لجهازك لاستقبال أصداء رسائلك دون أي تسجيل دخول
+    let senderToken = localStorage.getItem('raha_token');
+    if (!senderToken) {
+      senderToken = 'usr_' + Math.random().toString(36).substring(2, 12) + Date.now().toString(36);
+      localStorage.setItem('raha_token', senderToken);
+    }
+
+    let currentMessageId = null;
+
+    // دوال الاتصال المباشر بـ Supabase REST API (خفيفة وسريعة جداً)
+    async function sbFetch(path, options = {}) {
+      const headers = {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      };
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+        ...options,
+        headers
+      });
+      if (!res.ok) throw new Error('Network error');
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function openView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      if (name === 'notifications') loadEchoes();
+      if (name === 'lobby') refreshStats();
+    }
+
+    function updateChar(inputId, countId) {
+      document.getElementById(countId).textContent = document.getElementById(inputId).value.length;
+    }
+
+    // فلتر حماية بسيط للكلمات المسيئة أو الروابط
+    function isCleanText(text) {
+      const banned = /(http:\/\/|https:\/\/|www\.|@|شرموط|قحب|كس|زب|انتحار)/i;
+      return !banned.test(text);
+    }
+
+    // تحديث عداد الرسائل العائمة والإشعارات
+    async function refreshStats() {
+      try {
+        const nowIso = new Date().toISOString();
+        const waiting = await sbFetch(`messages?status=eq.waiting&unlock_at=lte.${encodeURIComponent(nowIso)}&select=id`);
+        const count = Array.isArray(waiting) ? waiting.length : 0;
+        document.getElementById('floatingCount').textContent = count;
+
+        const tide = document.getElementById('tideStatus');
+        if (count === 0) {
+          tide.textContent = 'البحر هادئ.. كن أول من يرسل رسالة';
+        } else if (count === 1) {
+          tide.textContent = 'توجد رسالة واحدة عائمة تنتظر من يلتقطها';
+        } else {
+          tide.textContent = `تسبح الآن ${count} رسائل في البحر بانتظار قارئها`;
+        }
+
+        // فحص الأصداء الواردة لرسائل هذا الجهاز
+        const echoes = await sbFetch(`messages?sender_token=eq.${senderToken}&echo_word=not.is.null&select=id,echo_word,created_at&order=created_at.desc`);
+        const badge = document.getElementById('notifBadge');
+        if (Array.isArray(echoes) && echoes.length > 0) {
+          badge.style.display = 'inline-block';
+          badge.textContent = echoes.length;
+        }
+      } catch (e) {
+        document.getElementById('floatingCount').textContent = '0';
+      }
+    }
+
+    // إرسال رسالة (زجاجة أو ظرف)
+    async function sendMessage(type) {
+      const isBottle = type === 'bottle';
+      const textarea = document.getElementById(isBottle ? 'bottleText' : 'envText');
+      const btn = document.getElementById(isBottle ? 'sendBottleBtn' : 'sendEnvBtn');
+      const text = textarea.value.trim();
+
+      if (text.length < 4) {
+        showToast('اكتب بضع كلمات صادقة أولاً');
+        return;
+      }
+      if (!isCleanText(text)) {
+        showToast('يرجى الحفاظ على نقاء المكان وتجنب الروابط أو الإساءة');
+        return;
+      }
+
+      btn.disabled = true;
+
+      // حساب وقت الفتح
+      let unlockDate = new Date();
+      if (!isBottle) {
+        const hours = parseInt(document.getElementById('unlockDelay').value, 10) || 0;
+        unlockDate.setHours(unlockDate.getHours() + hours);
+      }
+
+      try {
+        await sbFetch('messages', {
+          method: 'POST',
+          body: JSON.stringify({
+            content: text,
+            delivery_type: type,
+            unlock_at: unlockDate.toISOString(),
+            status: 'waiting',
+            sender_token: senderToken
+          })
+        });
+
+        // تشغيل الأنيميشن الفيزيائي
+        if (isBottle) {
+          const b = document.getElementById('bottleVisual');
+          b.classList.add('bottle-sail');
+          showToast('أُلقيت زجاجتك في البحر بسلام...');
+          setTimeout(() => {
+            b.classList.remove('bottle-sail');
+            textarea.value = '';
+            updateChar('bottleText', 'bottleCount');
+            btn.disabled = false;
+            openView('lobby');
+          }, 1250);
+        } else {
+          const env = document.getElementById('envVisual');
+          env.classList.add('env-sealed');
+          showToast('طُوي الظرف وخُتم بالشمع الأحمر...');
+          setTimeout(() => env.classList.add('env-fly'), 900);
+          setTimeout(() => {
+            env.classList.remove('env-sealed', 'env-fly');
+            textarea.value = '';
+            updateChar('envText', 'envCount');
+            btn.disabled = false;
+            openView('lobby');
+          }, 1700);
+        }
+      } catch (err) {
+        btn.disabled = false;
+        showToast('تعذّر الإرسال، تأكد من اتصال الإنترنت');
+      }
+    }
+
+    // التقاط رسالة من الشاطئ (قراءة مرة واحدة)
+    async function openShore() {
+      openView('shore');
+      document.getElementById('shoreLoading').style.display = 'block';
+      document.getElementById('shoreEmpty').style.display = 'none';
+      document.getElementById('shoreLetter').style.display = 'none';
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+
+      try {
+        const nowIso = new Date().toISOString();
+        // جلب الرسائل الجاهزة للقراءة (يفضل رسائل الآخرين أولاً)
+        let list = await sbFetch(`messages?status=eq.waiting&unlock_at=lte.${encodeURIComponent(nowIso)}&sender_token=neq.${senderToken}&order=created_at.asc&limit=10`);
+
+        // إذا لم توجد رسائل من غيرك بعد (في بداية التجربة)، نسمح لك بتجربة رسائلك
+        if (!Array.isArray(list) || list.length === 0) {
+          list = await sbFetch(`messages?status=eq.waiting&unlock_at=lte.${encodeURIComponent(nowIso)}&order=created_at.asc&limit=5`);
+        }
+
+        document.getElementById('shoreLoading').style.display = 'none';
+
+        if (!Array.isArray(list) || list.length === 0) {
+          document.getElementById('shoreEmpty').style.display = 'block';
+          return;
+        }
+
+        const picked = list[Math.floor(Math.random() * list.length)];
+        currentMessageId = picked.id;
+
+        // وسم الرسالة كمقروءة فوراً حتى لا يراها شخص آخر (View Once)
+        await sbFetch(`messages?id=eq.${picked.id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: 'read' })
+        });
+
+        document.getElementById('letterTypeLabel').textContent =
+          picked.delivery_type === 'envelope' ? '✉️ ظرف مختوم بالشمع' : '🍾 زجاجة من عرض البحر';
+        document.getElementById('letterContent').textContent = picked.content;
+        document.getElementById('shoreLetter').style.display = 'block';
+        refreshStats();
+      } catch (e) {
+        document.getElementById('shoreLoading').style.display = 'none';
+        document.getElementById('shoreEmpty').style.display = 'block';
+      }
+    }
+
+    // إرسال صدى بكلمة واحدة
+    async function sendEcho(word, el) {
+      if (!currentMessageId) return;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+
+      try {
+        await sbFetch(`messages?id=eq.${currentMessageId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ echo_word: word })
+        });
+        showToast('أُرسل صداك الدافئ لصاحب الرسالة');
+      } catch (e) {
+        showToast('تعذّر إرسال الصدى');
+      }
+    }
+
+    // تحميل الأصداء الواردة
+    async function loadEchoes() {
+      const box = document.getElementById('notifList');
+      box.innerHTML = '<p style="color:var(--text-muted); text-align:center;">جارٍ البحث عن الأصداء...</p>';
+      try {
+        const echoes = await sbFetch(`messages?sender_token=eq.${senderToken}&echo_word=not.is.null&select=echo_word,delivery_type,created_at&order=created_at.desc`);
+        if (!Array.isArray(echoes) || echoes.length === 0) {
+          box.innerHTML = '<p style="color:var(--text-muted); text-align:center;">لا توجد أصداء بعد.. ستظهر هنا حين يقرأ أحدهم رسالتك.</p>';
+          return;
+        }
+        box.innerHTML = echoes.map(item => `
+          <div class="notif-item">
+            قرأ غريبٌ ${item.delivery_type === 'envelope' ? 'ظرفك المختوم' : 'زجاجتك'} وترك لك صدى: <strong>${item.echo_word}</strong>
+          </div>
+        `).join('');
+      } catch (e) {
+        box.innerHTML = '<p style="color:var(--text-muted); text-align:center;">تعذّر تحميل الأصداء حالياً.</p>';
+      }
+    }
+
+    // تشغيل أولي وتحديث دوري كل 20 ثانية
+    refreshStats();
+    setInterval(refreshStats, 20000);
+  </script>
+</body>
+  </html>
