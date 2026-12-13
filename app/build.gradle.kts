@@ -14,3 +14,20 @@ android {
         versionName = "1.0"
     }
 }
+
+dependencies {
+    implementation("androidx.webkit:webkit:1.12.1")
+}
+
+val websiteAssetsDir = layout.buildDirectory.dir("generated/website-assets")
+
+android.sourceSets.getByName("main").assets.srcDir(websiteAssetsDir)
+
+val copyWebsiteAssets = tasks.register<Copy>("copyWebsiteAssets") {
+    from(rootProject.file("index.html"))
+    into(websiteAssetsDir)
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(copyWebsiteAssets)
+}
